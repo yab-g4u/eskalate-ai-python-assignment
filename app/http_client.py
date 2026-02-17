@@ -27,8 +27,10 @@ class Client:
             headers = {}
 
         if api:
-            if not self.oauth2_token or (
-                isinstance(self.oauth2_token, OAuth2Token) and self.oauth2_token.expired
+            if (
+                not self.oauth2_token
+                or (isinstance(self.oauth2_token, OAuth2Token) and self.oauth2_token.expired)
+                or isinstance(self.oauth2_token, dict)
             ):
                 self.refresh_oauth2()
 
