@@ -1,85 +1,61 @@
-# AI Experts Assignment (Python)
+# AI Software Engineer Assignment (Python)
 
-This assignment evaluates your ability to:
+This repository contains my submission for the AI Software Engineer Python assignment.
 
-- set up a small Python project to run reliably (locally + in Docker),
-- pin dependencies for reproducible installs,
-- write focused tests to reproduce a bug,
-- implement a minimal, reviewable fix.
+The goal of the assignment is to identify and fix a bug in an existing codebase, add focused test coverage, and ensure the project runs reliably in a clean, CI-style environment using Docker.
 
-## What you will do
+---
 
-### 1) Dockerfile (required)
+## Project Structure
 
-Create a `Dockerfile` so the project can run the test suite in a non-interactive, CI-style environment.
+```
+.
+├── app/              # Application source code
+├── tests/            # Test suite (pytest)
+├── Dockerfile        # Docker configuration to run tests
+├── requirements.txt  # Pinned dependencies
+├── README.md
+├── Explanation.md    # Bug analysis and fix explanation
+└── .gitignore
+```
 
-Requirements:
+---
 
-- requirements.txt exists and is used during build (pip install -r requirements.txt)
-- pytest must be included/pinned in requirements.txt
-- The image must run tests by default (use: `CMD ["python", "-m", "pytest", "-v"]`).
-- The build must install dependencies from `requirements.txt`.
+## Running Tests Locally
 
-### 2) requirements.txt (required)
+### 1) Create a virtual environment (optional but recommended)
 
-Create a `requirements.txt` with pinned versions, using this format:
+```bash
+python -m venv venv
+source venv/bin/activate   # On Windows: venv\Scripts\activate
+```
 
-- `package==x.y.z`
+### 2) Install dependencies
 
-### 3) README updates (required)
+```bash
+pip install -r requirements.txt
+```
 
-Update this README to include:
+### 3) Run the test suite
 
-- how to run the tests locally,
-- how to build and run tests with Docker.
+```bash
+pytest -v
+```
 
-### 4) Find + fix a bug (required)
+---
 
-There is a bug somewhere in this repository.
+## Running Tests with Docker
 
-Your tasks:
+### 1) Build the Docker image
 
-- Identify the bug through reading code and/or running tests.
-- Write tests that reproduce the bug (tests should fail on the current code).
-- Apply the smallest possible fix to make the tests pass.
-- Keep the change minimal and reviewable (no refactors).
+```bash
+docker build -t eskalate-ai-python-assignment .
+```
 
-## Constraints
+### 2) Run the container
 
-- Keep changes minimal and reviewable.
-- Do not refactor unrelated code.
-- Do not introduce extra tooling unless required.
-- You may add tests and the smallest code change needed to fix the bug.
+```bash
+docker run --rm eskalate-ai-python-assignment
+```
 
-### 5) EXPLANATION.md (required)
-
-Create `EXPLANATION.md` (max 250 words) containing:
-
-- **What was the bug?**
-- **Why did it happen?**
-- **Why does your fix solve it?**
-- **One realistic case / edge case your tests still don’t cover**
-
-## Submission
-
-- Submit a public GitHub repository URL containing your solution to the Google form link provided.
-
-## Running tests locally
-
-1) Install dependencies:
-
-	- `pip install -r requirements.txt`
-
-2) Run tests:
-
-	- `pytest -v`
-
-## Running tests with Docker
-
-1) Build the image:
-
-	- `docker build -t ai-experts-assignment .`
-
-2) Run the tests:
-
-	- `docker run --rm ai-experts-assignment`
+The container runs the test suite automatically using `pytest -v`.

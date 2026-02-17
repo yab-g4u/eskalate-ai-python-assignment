@@ -1,11 +1,11 @@
 ## What was the bug?
-When `Client.oauth2_token` was a dict, the `request` method did not refresh the token or set the `Authorization` header, so API requests missed the bearer token.
+When `Client.oauth2_token` was provided as a dictionary, the `request` method did not refresh the token or set the `Authorization` header, resulting in API requests being sent without a bearer token.
 
 ## Why did it happen?
-The code only handled `OAuth2Token` objects and ignored dicts, so the header logic was skipped for dict tokens.
+The implementation only handled `OAuth2Token` instances. When a dictionary was passed instead, the token refresh and header-setting logic was skipped.
 
 ## Why does your fix solve it?
-The fix treats dict tokens as expired/missing, forcing a refresh and ensuring the header is set for all API requests.
+The fix treats dictionary-based tokens as requiring refresh, ensuring a valid access token is obtained and the `Authorization` header is consistently set for all requests.
 
 ## What’s one realistic edge case not covered?
-If a dict token is valid and not expired, it will still be refreshed, even if it could be used as-is.
+If a dictionary token is already valid and unexpired, it will still be refreshed even though it could potentially be reused as-is.
